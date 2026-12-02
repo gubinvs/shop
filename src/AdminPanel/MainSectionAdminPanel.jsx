@@ -1,13 +1,14 @@
 import "./adminPanel.css";
 import "./mainSectionAdminPanel.css";
 import "./Warehouse/warehouse.css";
-import AdminMailer from "./AdminMailer/AdminMailer";
-import UpdateQuantityKeaz from "./UpdateQuantityKeaz/UpdateQuantityKeaz.jsx";
-import GeneralPurchaseSection from "./GeneralPurchaseSection/GeneralPurchaseSection.jsx";
-
+import { updatingProductQuantityFbo } from "../js/updatingProductQuantityFbo.js";
+import LoadingSpinner from "../LoadingSpinner/LoadingSpinner.jsx";
+import { useState } from "react";
 
 
 const MainSectionAdminPanel = () => {
+
+    const [loading, setLoading] = useState(false);
 
     return (
         <>
@@ -28,11 +29,17 @@ const MainSectionAdminPanel = () => {
                 >
                     Добавить новый товар
                 </div>
-                <div 
-                    className="add-data-button"
-                >
-                    Обновить наличие на складах ОЗОН
-                </div>
+                {!loading ? 
+                    <>
+                        <div 
+                            className="add-data-button"
+                            onClick={()=>updatingProductQuantityFbo(setLoading)}
+                        >
+                            Обновить наличие на складах ОЗОН
+                        </div>
+                    </>
+                :<LoadingSpinner />}
+              
             </div>
     
         </>
